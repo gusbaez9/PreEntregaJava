@@ -8,9 +8,6 @@ import java.util.Scanner;
 
 public class ProductoService {
 
-  // ====== Métodos ======
-
-  // Agregar producto
   public void agregarProducto(Scanner teclado, List<Producto> productos) {
     Utilidad.dejarEspacios(30);
     System.out.println("========== AGREGAR PRODUCTO ==========\n");
@@ -26,7 +23,6 @@ public class ProductoService {
     productos.add(producto);
   }
 
-  // Listar productos
   public void listarProductos(List<Producto> productos) {
     Utilidad.dejarEspacios(30);
     System.out.println("========== LISTA DE PRODUCTOS ==========\n");
@@ -36,7 +32,6 @@ public class ProductoService {
     }
   }
 
-  // Buscar producto (por ID)
   public void buscarProductoPorId(Scanner teclado, List<Producto> productos) {
     Utilidad.dejarEspacios(30);
     System.out.println("========== BUSCAR PRODUCTO POR ID ==========\n");
@@ -48,7 +43,6 @@ public class ProductoService {
     }
   }
 
-  // Actualizar producto
   public void actualizarProducto(Scanner teclado, List<Producto> productos) {
     Utilidad.dejarEspacios(30);
     System.out.println("========== ACTUALIZAR PRODUCTO POR ID ==========\n");
@@ -59,20 +53,17 @@ public class ProductoService {
       System.out.println("Esta por actualizar el producto:");
       System.out.println(productos.get(posicion).toString());
       System.out.println("\nIngrese los nuevos valores");
-      // Ingresar los nuevos valores del producto
       System.out.print("Nombre: ");
       String nombre = teclado.nextLine();
       double precio = Utilidad.numeroDoublePositivo(teclado, "Precio: ");
       int stock = Utilidad.numeroIntPositivo(teclado, "Stock: ");
 
-      // Actualizar los valores del producto
       productos.get(posicion).setNombre(nombre);
       productos.get(posicion).setPrecio(precio);
       productos.get(posicion).setStock(stock);
     }
   }
 
-  // Eliminar producto
   public void eliminarProductoPorId(Scanner teclado, List<Producto> productos) {
     Utilidad.dejarEspacios(30);
     System.out.println("========== ELIMINAR PRODUCTO POR ID ==========\n");
@@ -97,14 +88,12 @@ public class ProductoService {
     }
   }
 
-  // Crear un pedido
   public void crearPedido(Scanner teclado, List<Producto> productos, Pedido pedido) {
     Utilidad.dejarEspacios(30);
     System.out.println("========== CREAR PEDIDO ==========\n");
 
     int stock;
 
-    // 1. Pedir ID del producto
     int posicion = Utilidad.posicionId(teclado, productos);
 
     if (posicion >= 0) {
@@ -112,26 +101,20 @@ public class ProductoService {
       System.out.println("\nProducto solicitado: ");
       System.out.println(productos.get(posicion).toString());
 
-      // 2. Manejar stock
       stock = Utilidad.numeroIntPositivo(teclado, "\nStock solicitado: ");
 
-      // Si el stock pedido es 0, regresar
       if (stock == 0) {
         System.out.println("\nNo se puede solicitar la cantidad 0 de un producto.");
         return;
       }
 
-      // Si el stock pedido es mayor que el disponible, regresar
       if (stock > productos.get(posicion).getStock()) {
         System.out.println("\nNo hay stock suficiente.");
         return;
       }
 
-      // Si el stock es correcto, manejar sus cantidades
-      // Reducir el stock disponible del producto
       productos.get(posicion).reducirStock(stock);
 
-      // Creamos el producto en la lista de pedidos
       int id = productos.get(posicion).getId();
       String nombre = productos.get(posicion).getNombre();
       double precio = productos.get(posicion).getPrecio();
@@ -142,12 +125,10 @@ public class ProductoService {
     }
   }
 
-  // Listar pedidos
   public void listarPedidos(Pedido pedido) {
     Utilidad.dejarEspacios(30);
     System.out.println("========== LISTA DE PEDIDOS ==========\n");
 
-    // Si esta la lista de pedidos vacía, regresar
     if (pedido.getProductos().isEmpty()) {
       System.out.println("La lista de pedidos se encuentra vacía.");
       return;
@@ -155,16 +136,12 @@ public class ProductoService {
 
     double total = 0;
 
-    // Mostrar los productos
     for (Producto p : pedido.getProductos()) {
       System.out.println(p.toString());
 
-      // total = total + p.precioTotal();
       total += p.precioTotal();
     }
 
-    // %.2f -> mostrar con 2 decimales
-    // %n -> dejar una linea
     System.out.printf("%nPrecio final: $%.2f%n", total);
   }
 }

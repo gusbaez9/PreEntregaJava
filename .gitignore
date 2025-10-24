@@ -6,3 +6,6 @@
 *.class
 /out/
 /target/
+/bin/
+.project
+.classpath
